@@ -1,0 +1,99 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>scrub sticther</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        /* Top bar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 120px;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* Product grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 150px;
+            height: auto;
+        }
+
+        .card h4 {
+            margin: 10px 0 5px;
+        }
+
+        .card a {
+            text-decoration: none;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <img src="{% static 'store/logo.png' %}" class="logo" alt="SKRUB Logo">
+
+    <nav>
+        <a href="#">Men</a>
+        <a href="#">Women</a>
+        <a href="#">Ecoflex</a>
+        <a href="#">Track Order</a>
+    </nav>
+</header>
+
+<h2>Products</h2>
+
+<div class="grid">
+    {% for product in products %}
+    <div class="card">
+        <a href="{% url 'product_detail' product.id %}">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            <h4>{{ product.name }}</h4>
+            <p>₹{{ product.price }}</p>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

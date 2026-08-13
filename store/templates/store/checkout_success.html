@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5 text-center">
+
+    <div class="card shadow-lg p-5 border-0">
+
+        <h2 class="text-success mb-4">
+            Order Placed Successfully!
+        </h2>
+
+        <p class="lead">
+            Thank you for shopping with <strong>Scrub Store</strong>.
+        </p>
+
+        <p class="text-muted">
+            Your order has been received and is being processed.
+        </p>
+
+        <div class="mt-4">
+            <a href="{% url 'home' %}" class="btn btn-primary px-4">
+                Continue Shopping
+            </a>
+
+            <a href="{% url 'my_orders' %}" class="btn btn-outline-dark px-4 ms-2">
+                View My Orders
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

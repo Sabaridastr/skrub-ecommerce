@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scrub Stitcher</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f1f3f6;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #2874f0 !important;
+            padding: 12px 25px;
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: 700;
+            font-size: 22px;
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            margin-left: 20px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffe500 !important;
+        }
+
+        /* CARD STYLE */
+        .card {
+            border: none;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        /* PRIMARY BUTTON */
+        .btn-primary {
+            background-color: #fb641b;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background-color: #e85c19;
+        }
+
+        /* PROFESSIONAL FOOTER */
+        footer {
+            background: #172337;
+            color: #fff;
+            margin-top: 80px;
+            padding-top: 40px;
+            padding-bottom: 20px;
+        }
+
+        footer h6 {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+            padding-top: 15px;
+            font-size: 14px;
+            text-align: center;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg shadow-sm">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="{% url 'home' %}">
+            Scrub Stitcher
+        </a>
+
+        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Men</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Women</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Ecoflex</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'cart' %}">Cart</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container mt-4">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- PROFESSIONAL FOOTER -->
+<footer>
+    <div class="container">
+        <div class="row text-start">
+
+            <div class="col-md-4 mb-4">
+                <h6>ABOUT</h6>
+                <p style="font-size:14px; color:#ccc;">
+                    Scrub Stitcher provides premium quality medical wear designed for comfort and performance.
+                </p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h6>HELP</h6>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'cart' %}">Cart</a></li>
+                    <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h6>CONTACT</h6>
+                <p style="font-size:14px; color:#ccc;">
+                    Kerala, India <br>
+                    +91 98765 43210 <br>
+                    support@scrubstitcher.com
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Scrub Stitcher | All Rights Reserved
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

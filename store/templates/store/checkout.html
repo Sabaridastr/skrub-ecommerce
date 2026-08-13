@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Checkout</h2>
+
+    {% if products %}
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Order Summary -->
+        <div class="card mb-4 p-3">
+            <h4 class="mb-3">Order Summary</h4>
+            <ul class="list-group mb-3">
+                {% for product in products %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ product.name }} × {{ product.qty }}</span>
+                    <strong>₹{{ product.subtotal }}</strong>
+                </li>
+                {% endfor %}
+            </ul>
+
+            <h5 class="text-end">
+                Total: ₹{{ total }}
+            </h5>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="card p-4">
+            <h4 class="mb-3">Shipping Details</h4>
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Address</label>
+                <textarea name="address" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Place Order
+            </button>
+        </div>
+
+    </form>
+    {% else %}
+        <div class="alert alert-warning">
+            Your cart is empty.
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}
